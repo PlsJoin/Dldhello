@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOLDO</title>
+<meta name="description" content="Minecraft BedrockのアドオンとWebの道具を作っているDOLDOの紹介サイト。">
+<style>
+  :root{
+    --bg:#0e0f12;
+    --panel:#14161b;
+    --line:#262a31;
+    --text:#f2f3f5;
+    --muted:#9aa1ab;
+    --accent:#3b82f6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Noto Sans JP",sans-serif;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  header{
+    border-bottom:1px solid var(--line);
+    position:sticky;top:0;background:rgba(14,15,18,.92);backdrop-filter:blur(8px);z-index:10;
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;height:56px}
+  .logo{font-weight:800;letter-spacing:.14em;font-size:18px}
+  .logo span{color:var(--accent)}
+  nav{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  nav a:hover{color:var(--text)}
+
+  .hero{padding:88px 0 72px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(var(--line) 1px,transparent 1px),
+      linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;opacity:.28;
+    mask-image:linear-gradient(180deg,#000 55%,transparent);
+    -webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);
+    pointer-events:none;
+  }
+  .hero-in{position:relative}
+  .blocks{display:flex;gap:8px;margin-bottom:32px}
+  .blocks i{width:16px;height:16px;background:var(--accent);display:block}
+  .blocks i:nth-child(2){background:#2a2e36}
+  .blocks i:nth-child(3){background:#2a2e36}
+  .blocks i:nth-child(4){background:var(--text)}
+  h1{
+    font-size:clamp(64px,13vw,144px);
+    line-height:.95;font-weight:800;letter-spacing:-.02em;
+  }
+  .kana{font-size:20px;font-weight:700;margin-top:16px}
+  .lead{color:var(--muted);font-size:17px;margin-top:16px;max-width:560px}
+  .lead strong{color:var(--text);font-weight:700}
+
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  h2{font-size:28px;font-weight:800;margin-bottom:32px}
+  h2 span{color:var(--accent)}
+
+  .profile{display:grid;grid-template-columns:1fr 1fr;gap:0 64px}
+  .row{
+    display:grid;grid-template-columns:128px 1fr;gap:16px;
+    padding:16px 0;border-top:1px solid var(--line);font-size:15px;
+  }
+  .row dt{color:var(--muted)}
+  .row dd{font-weight:600}
+
+  .works{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .work{
+    border:1px solid var(--line);background:var(--panel);padding:24px;
+    display:block;transition:border-color .16s ease,background .16s ease;
+  }
+  a.work:hover{border-color:var(--accent);background:#171a20}
+  .work h3{font-size:19px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
+  .work h3 .arrow{color:var(--accent);font-size:16px}
+  .work p{color:var(--muted);font-size:14px;margin-top:8px}
+  .work .tag{color:var(--muted);font-size:13px;margin-top:16px}
+
+  .links{display:flex;flex-wrap:wrap;gap:12px}
+  .links a{
+    border:1px solid var(--line);padding:12px 20px;font-weight:700;font-size:15px;
+    transition:border-color .16s ease,color .16s ease;
+  }
+  .links a:hover{border-color:var(--accent);color:var(--accent)}
+
+  footer{padding:40px 0 56px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:720px){
+    .hero{padding:56px 0 48px}
+    section{padding:48px 0}
+    .profile,.works{grid-template-columns:1fr}
+    .row{grid-template-columns:104px 1fr}
+    nav{gap:16px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="logo" href="#">DOLDO<span>.</span></a>
+    <nav>
+      <a href="#profile">プロフィール</a>
+      <a href="#works">作ったもの</a>
+      <a href="#links">リンク</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div class="blocks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <h1>DOLDO</h1>
+    <p class="kana">ドルド</p>
+    <p class="lead"><strong>Minecraft Bedrockのアドオン</strong>と、<strong>Webの道具</strong>を作っています。遊ぶ場所と、作るための道具。その両方を作るのが好きです。</p>
+  </div>
+</div>
+
+<section id="profile">
+  <div class="wrap">
+    <h2>プロフィール<span>.</span></h2>
+    <dl class="profile">
+      <div class="row"><dt>名前</dt><dd>DOLDO（ドルド）</dd></div>
+      <div class="row"><dt>活動</dt><dd>アドオン制作 / Web制作</dd></div>
+      <div class="row"><dt>作っているもの</dt><dd>ゲーム、制作ツール、小さなWebアプリ</dd></div>
+      <div class="row"><dt>運営</dt><dd>ドル鯖（Minecraftサーバー）</dd></div>
+      <div class="row"><dt>好きなもの</dt><dd>文房具。特にシャープペンとボールペン</dd></div>
+      <div class="row"><dt>目標</dt><dd>自分のアプリを開発すること</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2>作ったもの<span>.</span></h2>
+    <div class="works">
+      <a class="work" href="https://plsjoin.github.io/fonts/">
+        <h3>Inc Edit <span class="arrow">↗</span></h3>
+        <p>文字と図形でロゴや画像を作るための編集ツール。フォントの読み込みや画像の埋め込みに対応。</p>
+        <p class="tag">Webアプリ</p>
+      </a>
+      <a class="work" href="https://plsjoin.github.io/super.slot.off/">
+        <h3>SUPER SLOT <span class="arrow">↗</span></h3>
+        <p>リールを自分で止めるスロットゲーム。Liquid Glassの透明なボタンで作った。</p>
+        <p class="tag">Webゲーム</p>
+      </a>
+      <a class="work" href="https://plsjoin.github.io/raspedia_by_doldo/">
+        <h3>ラスペディア <span class="arrow">↗</span></h3>
+        <p>ラスカルサーバーの非公式ファン事典。記事の執筆とサイト制作を担当。</p>
+        <p class="tag">Webサイト</p>
+      </a>
+      <div class="work">
+        <h3>木こり鯖 / TreasureHunt</h3>
+        <p>木を切って稼ぐゲームと、宝を掘り当てるゲーム。Minecraft Bedrockのアドオンとして制作中。</p>
+        <p class="tag">Minecraftアドオン</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="links">
+  <div class="wrap">
+    <h2>リンク<span>.</span></h2>
+    <div class="links">
+      <a href="https://discord.gg/ZjuvG5Grmc">Discord（ドル鯖）↗</a>
+      <a href="https://www.youtube.com/@DLD_SV">YouTube ↗</a>
+      <a href="https://github.com/PlsJoin">GitHub ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;width:100%">
+    <span>DOLDO</span>
+    <span>アドオン制作 / Web制作</span>
+  </div>
+</footer>
+
+</body>
+</html>
