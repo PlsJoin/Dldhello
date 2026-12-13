@@ -1,4 +1,3 @@
-// 制作物を追加するときは、制作物の中に同じ形で項目を増やす。
 const 制作物 = [
   {
     title: "Inc Edit",
@@ -7,12 +6,25 @@ const 制作物 = [
   }
 ];
 
-const worksList = document.querySelector("#works-list");
+const list = document.getElementById("works-list");
 
-worksList.innerHTML = 制作物.map((work) => `
-  <article class="work">
-    <p class="category">${work.category}</p>
-    <h3>${work.title}</h3>
-    <p class="description">${work.description}</p>
-  </article>
-`).join("");
+if (list) {
+  list.innerHTML = 制作物.map((work, i) => `
+    <article class="work" style="--i:${i}">
+      <div class="work-meta">
+        <span>${work.category}</span>
+        <span>0${i + 1}</span>
+      </div>
+      <h3 class="work-title">${work.title}</h3>
+      <p class="work-desc">${work.description}</p>
+    </article>
+  `).join("");
+
+  if (typeof window.__revealWorks === "function") {
+    window.__revealWorks();
+  } else {
+    requestAnimationFrame(() => {
+      if (typeof window.__revealWorks === "function") window.__revealWorks();
+    });
+  }
+}
